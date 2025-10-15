@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:all": "concurrently --kill-others \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "cd ../backend/AeroCargoAPI && dotnet run",
+    "dev:frontend": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start"
   },
@@ -16,6 +19,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "concurrently": "^9.2.1",
     "tailwindcss": "^4"
   }
 }

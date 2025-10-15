@@ -53,23 +53,17 @@ export default function SignUpPage() {
         formData.password,
         formData.confirmPassword
       );
-      
-      // Backend returns: { token, email, fullName, expiration }
       if (typeof window !== 'undefined') {
         localStorage.setItem('token', response.token);
         localStorage.setItem('userEmail', response.email);
         localStorage.setItem('userFullName', response.fullName);
       }
-      
       alert('Registration successful! Welcome ' + response.fullName);
       router.push('/dashboard');
     } catch (err) {
-      console.error('Registration error:', err);
-      
-      // Handle the error message from backend
-      const errorMessage = err.response?.data?.message || 
-                          err.response?.data?.errors?.[0] || 
-                          'Registration failed. Please try again.';
+      const errorMessage = err.response?.data?.message ||
+        err.response?.data?.errors?.[0] ||
+        'Registration failed. Please try again.';
       setError(errorMessage);
     } finally {
       setLoading(false);
@@ -82,7 +76,6 @@ export default function SignUpPage() {
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-[#2c3e50] via-[#34495e] to-[#A35A46] items-center justify-center relative overflow-hidden">
         <div className="absolute top-20 left-20 w-40 h-40 bg-white/10 rounded-3xl backdrop-blur-sm"></div>
         <div className="absolute bottom-32 left-32 w-64 h-64 bg-white/5 rounded-3xl backdrop-blur-sm"></div>
-        
         <div className="text-center z-10 px-12">
           <div className="flex justify-center mb-8">
             <div className="bg-white p-6 rounded-2xl shadow-2xl">
@@ -94,14 +87,12 @@ export default function SignUpPage() {
               <p className="text-[#2c3e50] font-bold text-xl mt-2">AERO CARGO</p>
             </div>
           </div>
-
           <h1 className="text-5xl font-bold text-white mb-4">Join Aero Cargo</h1>
           <p className="text-xl text-white/90">
             Start shipping with confidence and track all your packages in real-time
           </p>
         </div>
       </div>
-
       {/* Right Side - Sign Up Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center bg-gray-50 p-8">
         <div className="w-full max-w-md">
@@ -110,13 +101,11 @@ export default function SignUpPage() {
               <h2 className="text-3xl font-bold text-[#2c3e50] mb-2">Create Account</h2>
               <p className="text-gray-600">Get started with your free account</p>
             </div>
-
             {error && (
               <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
                 {error}
               </div>
             )}
-
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label htmlFor="fullName" className="block text-sm font-semibold text-[#2c3e50] mb-2">
@@ -138,7 +127,6 @@ export default function SignUpPage() {
                   />
                 </div>
               </div>
-
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-[#2c3e50] mb-2">
                   Email Address
@@ -159,7 +147,6 @@ export default function SignUpPage() {
                   />
                 </div>
               </div>
-
               <div>
                 <label htmlFor="phone" className="block text-sm font-semibold text-[#2c3e50] mb-2">
                   Phone Number
@@ -180,7 +167,6 @@ export default function SignUpPage() {
                   />
                 </div>
               </div>
-
               <div>
                 <label htmlFor="password" className="block text-sm font-semibold text-[#2c3e50] mb-2">
                   Password
@@ -211,7 +197,6 @@ export default function SignUpPage() {
                 </div>
                 <p className="text-xs text-gray-500 mt-1">Password must be at least 6 characters</p>
               </div>
-
               <div>
                 <label htmlFor="confirmPassword" className="block text-sm font-semibold text-[#2c3e50] mb-2">
                   Confirm Password
@@ -241,7 +226,6 @@ export default function SignUpPage() {
                   </button>
                 </div>
               </div>
-
               <div className="flex items-start">
                 <input
                   id="agreeToTerms"
@@ -264,7 +248,6 @@ export default function SignUpPage() {
                   </Link>
                 </label>
               </div>
-
               <button
                 type="submit"
                 disabled={loading}
@@ -273,7 +256,6 @@ export default function SignUpPage() {
                 {loading ? 'Creating Account...' : 'Create Account'}
               </button>
             </form>
-
             <p className="text-center mt-6 text-gray-600">
               Already have an account?{' '}
               <Link href="/login" className="text-[#A35A46] hover:text-[#8B4A36] font-semibold">
